@@ -1,0 +1,756 @@
+
+R version 4.5.2 (2025-10-31 ucrt) -- "[Not] Part in a Rumble"
+Copyright (C) 2025 The R Foundation for Statistical Computing
+Platform: x86_64-w64-mingw32/x64
+
+R is free software and comes with ABSOLUTELY NO WARRANTY.
+You are welcome to redistribute it under certain conditions.
+Type 'license()' or 'licence()' for distribution details.
+
+  Natural language support but running in an English locale
+
+R is a collaborative project with many contributors.
+Type 'contributors()' for more information and
+'citation()' on how to cite R or R packages in publications.
+
+Type 'demo()' for some demos, 'help()' for on-line help, or
+'help.start()' for an HTML browser interface to help.
+Type 'q()' to quit R.
+
+> install.packages("readxl")
+--- Please select a CRAN mirror for use in this session ---
+also installing the dependencies ‘glue’, ‘utf8’, ‘rematch’, ‘cli’, ‘lifecycle’, ‘magrittr’, ‘pillar’, ‘pkgconfig’, ‘rlang’, ‘vctrs’, ‘crayon’, ‘hms’, ‘prettyunits’, ‘R6’, ‘cellranger’, ‘tibble’, ‘cpp11’, ‘progress’
+
+trying URL 'https://mirror.las.iastate.edu/CRAN/bin/windows/contrib/4.5/glue_1.8.0.zip'
+trying URL 'https://mirror.las.iastate.edu/CRAN/bin/windows/contrib/4.5/utf8_1.2.6.zip'
+trying URL 'https://mirror.las.iastate.edu/CRAN/bin/windows/contrib/4.5/rematch_2.0.0.zip'
+trying URL 'https://mirror.las.iastate.edu/CRAN/bin/windows/contrib/4.5/cli_3.6.5.zip'
+trying URL 'https://mirror.las.iastate.edu/CRAN/bin/windows/contrib/4.5/lifecycle_1.0.5.zip'
+trying URL 'https://mirror.las.iastate.edu/CRAN/bin/windows/contrib/4.5/magrittr_2.0.4.zip'
+trying URL 'https://mirror.las.iastate.edu/CRAN/bin/windows/contrib/4.5/pillar_1.11.1.zip'
+trying URL 'https://mirror.las.iastate.edu/CRAN/bin/windows/contrib/4.5/pkgconfig_2.0.3.zip'
+trying URL 'https://mirror.las.iastate.edu/CRAN/bin/windows/contrib/4.5/rlang_1.1.7.zip'
+trying URL 'https://mirror.las.iastate.edu/CRAN/bin/windows/contrib/4.5/vctrs_0.7.1.zip'
+trying URL 'https://mirror.las.iastate.edu/CRAN/bin/windows/contrib/4.5/crayon_1.5.3.zip'
+trying URL 'https://mirror.las.iastate.edu/CRAN/bin/windows/contrib/4.5/hms_1.1.4.zip'
+trying URL 'https://mirror.las.iastate.edu/CRAN/bin/windows/contrib/4.5/prettyunits_1.2.0.zip'
+trying URL 'https://mirror.las.iastate.edu/CRAN/bin/windows/contrib/4.5/R6_2.6.1.zip'
+trying URL 'https://mirror.las.iastate.edu/CRAN/bin/windows/contrib/4.5/cellranger_1.1.0.zip'
+trying URL 'https://mirror.las.iastate.edu/CRAN/bin/windows/contrib/4.5/tibble_3.3.1.zip'
+trying URL 'https://mirror.las.iastate.edu/CRAN/bin/windows/contrib/4.5/cpp11_0.5.3.zip'
+trying URL 'https://mirror.las.iastate.edu/CRAN/bin/windows/contrib/4.5/progress_1.2.3.zip'
+trying URL 'https://mirror.las.iastate.edu/CRAN/bin/windows/contrib/4.5/readxl_1.4.5.zip'
+package ‘glue’ successfully unpacked and MD5 sums checked
+package ‘utf8’ successfully unpacked and MD5 sums checked
+package ‘rematch’ successfully unpacked and MD5 sums checked
+package ‘cli’ successfully unpacked and MD5 sums checked
+package ‘lifecycle’ successfully unpacked and MD5 sums checked
+package ‘magrittr’ successfully unpacked and MD5 sums checked
+package ‘pillar’ successfully unpacked and MD5 sums checked
+package ‘pkgconfig’ successfully unpacked and MD5 sums checked
+package ‘rlang’ successfully unpacked and MD5 sums checked
+package ‘vctrs’ successfully unpacked and MD5 sums checked
+package ‘crayon’ successfully unpacked and MD5 sums checked
+package ‘hms’ successfully unpacked and MD5 sums checked
+package ‘prettyunits’ successfully unpacked and MD5 sums checked
+package ‘R6’ successfully unpacked and MD5 sums checked
+package ‘cellranger’ successfully unpacked and MD5 sums checked
+package ‘tibble’ successfully unpacked and MD5 sums checked
+package ‘cpp11’ successfully unpacked and MD5 sums checked
+package ‘progress’ successfully unpacked and MD5 sums checked
+package ‘readxl’ successfully unpacked and MD5 sums checked
+
+The downloaded binary packages are in
+        C:\Users\M350682.MFAD\AppData\Local\Temp\Rtmp0yiPUt\downloaded_packages
+> library(readxl)
+> install.packages("readxl")
+Warning: package ‘readxl’ is in use and will not be installed
+> library(readxl)
+> file.choose()
+[1] "C:\\Users\\M350682.MFAD\\Documents\\Copy of y90 Database liver - ICC.xlsx"
+> 
+
+> file.choose()
+[1] "C:\\Users\\M350682.MFAD\\OneDrive - Mayo Clinic\\CLEAN PROPENSITY SCORE MATCH Y 90.xlsx"
+> # 1) Packages (install only if missing)
+> if (!requireNamespace("readxl", quietly = TRUE)) install.packages("readxl")
+> if (!requireNamespace("MatchIt", quietly = TRUE)) install.packages("MatchIt")
+also installing the dependencies ‘backports’, ‘chk’, ‘Rcpp’, ‘RcppProgress’
+
+trying URL 'https://mirror.las.iastate.edu/CRAN/bin/windows/contrib/4.5/backports_1.5.0.zip'
+trying URL 'https://mirror.las.iastate.edu/CRAN/bin/windows/contrib/4.5/chk_0.10.0.zip'
+trying URL 'https://mirror.las.iastate.edu/CRAN/bin/windows/contrib/4.5/Rcpp_1.1.1.zip'
+trying URL 'https://mirror.las.iastate.edu/CRAN/bin/windows/contrib/4.5/RcppProgress_0.4.2.zip'
+trying URL 'https://mirror.las.iastate.edu/CRAN/bin/windows/contrib/4.5/MatchIt_4.7.2.zip'
+package ‘backports’ successfully unpacked and MD5 sums checked
+package ‘chk’ successfully unpacked and MD5 sums checked
+package ‘Rcpp’ successfully unpacked and MD5 sums checked
+package ‘RcppProgress’ successfully unpacked and MD5 sums checked
+package ‘MatchIt’ successfully unpacked and MD5 sums checked
+
+The downloaded binary packages are in
+        C:\Users\M350682.MFAD\AppData\Local\Temp\Rtmp0yiPUt\downloaded_packages
+> if (!requireNamespace("janitor", quietly = TRUE)) install.packages("janitor")
+also installing the dependencies ‘generics’, ‘timechange’, ‘withr’, ‘dplyr’, ‘lubridate’, ‘purrr’, ‘stringi’, ‘stringr’, ‘snakecase’, ‘tidyselect’, ‘tidyr’
+
+trying URL 'https://mirror.las.iastate.edu/CRAN/bin/windows/contrib/4.5/generics_0.1.4.zip'
+trying URL 'https://mirror.las.iastate.edu/CRAN/bin/windows/contrib/4.5/timechange_0.4.0.zip'
+trying URL 'https://mirror.las.iastate.edu/CRAN/bin/windows/contrib/4.5/withr_3.0.2.zip'
+trying URL 'https://mirror.las.iastate.edu/CRAN/bin/windows/contrib/4.5/dplyr_1.2.0.zip'
+trying URL 'https://mirror.las.iastate.edu/CRAN/bin/windows/contrib/4.5/lubridate_1.9.5.zip'
+trying URL 'https://mirror.las.iastate.edu/CRAN/bin/windows/contrib/4.5/purrr_1.2.1.zip'
+trying URL 'https://mirror.las.iastate.edu/CRAN/bin/windows/contrib/4.5/stringi_1.8.7.zip'
+trying URL 'https://mirror.las.iastate.edu/CRAN/bin/windows/contrib/4.5/stringr_1.6.0.zip'
+trying URL 'https://mirror.las.iastate.edu/CRAN/bin/windows/contrib/4.5/snakecase_0.11.1.zip'
+trying URL 'https://mirror.las.iastate.edu/CRAN/bin/windows/contrib/4.5/tidyselect_1.2.1.zip'
+trying URL 'https://mirror.las.iastate.edu/CRAN/bin/windows/contrib/4.5/tidyr_1.3.2.zip'
+trying URL 'https://mirror.las.iastate.edu/CRAN/bin/windows/contrib/4.5/janitor_2.2.1.zip'
+package ‘generics’ successfully unpacked and MD5 sums checked
+package ‘timechange’ successfully unpacked and MD5 sums checked
+package ‘withr’ successfully unpacked and MD5 sums checked
+package ‘dplyr’ successfully unpacked and MD5 sums checked
+package ‘lubridate’ successfully unpacked and MD5 sums checked
+package ‘purrr’ successfully unpacked and MD5 sums checked
+package ‘stringi’ successfully unpacked and MD5 sums checked
+package ‘stringr’ successfully unpacked and MD5 sums checked
+package ‘snakecase’ successfully unpacked and MD5 sums checked
+package ‘tidyselect’ successfully unpacked and MD5 sums checked
+package ‘tidyr’ successfully unpacked and MD5 sums checked
+package ‘janitor’ successfully unpacked and MD5 sums checked
+
+The downloaded binary packages are in
+        C:\Users\M350682.MFAD\AppData\Local\Temp\Rtmp0yiPUt\downloaded_packages
+> 
+> library(readxl)
+> library(MatchIt)
+> library(janitor)
+
+Attaching package: ‘janitor’
+
+The following objects are masked from ‘package:stats’:
+
+    chisq.test, fisher.test
+
+> 
+> # 2) Read your Excel file
+> path <- "C:/Users/M350682.MFAD/Documents/Copy of y90 Database liver - ICC.xlsx"
+> 
+> # IMPORTANT: change sheet= to the exact sheet name if needed (ex: "clean y90")
+> df <- readxl::read_excel(path, sheet = 1)
+
+-
+/
+                                                                              
+
+/
+                                                                              
+
+-
+                                                                              
+New names:
+• `Complete?` -> `Complete?...123`
+• `Complete?` -> `Complete?...187`
+• `Complete?` -> `Complete?...268`
+• `Complete?` -> `Complete?...323`
+> 
+> # 3) Clean column names (spaces -> underscores, etc.)
+> df <- janitor::clean_names(df)
+> 
+> # 4) QUICK CHECK: show column names so we confirm they match what we need
+> names(df)
+  [1] "study_id"                                                                             
+  [2] "first_name"                                                                           
+  [3] "last_name"                                                                            
+  [4] "date_of_birth"                                                                        
+  [5] "age_at_surgery"                                                                       
+  [6] "gender"                                                                               
+  [7] "race"                                                                                 
+  [8] "weight"                                                                               
+  [9] "height"                                                                               
+ [10] "bmi"                                                                                  
+ [11] "ecog"                                                                                 
+ [12] "hypertension"                                                                         
+ [13] "hyperlipidemia"                                                                       
+ [14] "cardiac_history"                                                                      
+ [15] "cardiac_history_details_choice_hypertension"                                          
+ [16] "cardiac_history_details_choice_high_cholesterol_triglycerides"                        
+ [17] "cardiac_history_details_choice_cad"                                                   
+ [18] "cardiac_history_details_choice_prior_mi"                                              
+ [19] "cardiac_history_details_choice_chf"                                                   
+ [20] "cardiac_history_details_choice_prior_stent"                                           
+ [21] "cardiac_history_details_choice_cabg"                                                  
+ [22] "cardiac_history_details_choice_cardiac_arrythmia"                                     
+ [23] "cardiac_history_details_choice_cardiac_valve_disease"                                 
+ [24] "pulmonary_history"                                                                    
+ [25] "pulmonary_history_details_choice_copd"                                                
+ [26] "pulmonary_history_details_choice_chronic_bronchitis"                                  
+ [27] "pulmonary_history_details_choice_sleep_apnea"                                         
+ [28] "pulmonary_history_details_choice_asthma"                                              
+ [29] "diabetes"                                                                             
+ [30] "renal_insufficiency_failure"                                                          
+ [31] "chronic_hepatic_disease"                                                              
+ [32] "type_hepatic_disease_choice_steatosis_if_gt_30_percent"                               
+ [33] "type_hepatic_disease_choice_fibrosis_f1_f2"                                           
+ [34] "type_hepatic_disease_choice_fibrosis_f3_f4"                                           
+ [35] "type_hepatic_disease_choice_cirrhosis"                                                
+ [36] "type_hepatic_disease_choice_chemotherapy_induced_injury"                              
+ [37] "cause_of_hepatic_disease_choice_hep_b"                                                
+ [38] "cause_of_hepatic_disease_choice_hep_c"                                                
+ [39] "cause_of_hepatic_disease_choice_nash"                                                 
+ [40] "cause_of_hepatic_disease_choice_prolonged_chemotherapy"                               
+ [41] "cause_of_hepatic_disease_choice_psc"                                                  
+ [42] "cause_of_hepatic_disease_choice_alcohol"                                              
+ [43] "cause_of_hepatic_disease_choice_other"                                                
+ [44] "chronic_hepatic_disease_history_other"                                                
+ [45] "portal_hypertension"                                                                  
+ [46] "portal_hypertension_details"                                                          
+ [47] "metastatic_disease"                                                                   
+ [48] "primary_disease_choice_colon"                                                         
+ [49] "primary_disease_choice_breast"                                                        
+ [50] "primary_disease_choice_rectal"                                                        
+ [51] "primary_disease_choice_gallbladder"                                                   
+ [52] "primary_disease_choice_renal"                                                         
+ [53] "primary_disease_choice_pancreas"                                                      
+ [54] "primary_disease_choice_lung"                                                          
+ [55] "primary_disease_choice_neuroendocrine"                                                
+ [56] "primary_disease_choice_small_bowel"                                                   
+ [57] "primary_disease_choice_appendix"                                                      
+ [58] "primary_disease_choice_stomach"                                                       
+ [59] "primary_disease_choice_gist"                                                          
+ [60] "primary_disease_choice_unknown"                                                       
+ [61] "primary_disease_choice_other"                                                         
+ [62] "primary_disease_other"                                                                
+ [63] "treatment_of_primary_disease"                                                         
+ [64] "presenting_symptoms_choice_incidental_finding"                                        
+ [65] "presenting_symptoms_choice_weight_loss"                                               
+ [66] "presenting_symptoms_choice_nausea"                                                    
+ [67] "presenting_symptoms_choice_vomiting"                                                  
+ [68] "presenting_symptoms_choice_jaundice"                                                  
+ [69] "presenting_symptoms_choice_abdominal_pain"                                            
+ [70] "presenting_symptoms_choice_loss_of_appetite"                                          
+ [71] "presenting_symptoms_choice_fatigue"                                                   
+ [72] "presenting_symptoms_choice_other"                                                     
+ [73] "presenting_symptoms_other"                                                            
+ [74] "hgb"                                                                                  
+ [75] "inr"                                                                                  
+ [76] "total_bilirubin"                                                                      
+ [77] "albumin"                                                                              
+ [78] "ast"                                                                                  
+ [79] "alt"                                                                                  
+ [80] "alk_phos"                                                                             
+ [81] "creatinine"                                                                           
+ [82] "cea"                                                                                  
+ [83] "ca_19_9"                                                                              
+ [84] "afp"                                                                                  
+ [85] "prior_biopsy_or_fna_date"                                                             
+ [86] "prior_surgery"                                                                        
+ [87] "prior_surgery_date"                                                                   
+ [88] "prior_surgery_performed_choice_bisegmentectomy"                                       
+ [89] "prior_surgery_performed_choice_left_hepatectomy"                                      
+ [90] "prior_surgery_performed_choice_left_trisectorectomy"                                  
+ [91] "prior_surgery_performed_choice_left_medial_sectorectomy"                              
+ [92] "prior_surgery_performed_choice_left_lateral_sectorectomy"                             
+ [93] "prior_surgery_performed_choice_right_anterior_sectorectomy"                           
+ [94] "prior_surgery_performed_choice_right_posterior_sectorectomy"                          
+ [95] "prior_surgery_performed_choice_right_hepatectomy"                                     
+ [96] "prior_surgery_performed_choice_right_trisectorectomy"                                 
+ [97] "prior_surgery_performed_choice_segmentectomy"                                         
+ [98] "prior_surgery_performed_choice_central_hepatectomy"                                   
+ [99] "prior_surgery_performed_choice_nonanatomic_wedge_rxn"                                 
+[100] "prior_surgery_performed_choice_ablation"                                              
+[101] "prior_surgery_performed_choice_liver_transplant"                                      
+[102] "prior_surgery_performed_choice_extrahepatic_bile_duct_rxn"                            
+[103] "prior_surgery_performed_choice_cholecystectomy_gallbladder_only"                      
+[104] "prior_surgery_performed_choice_cholecystectomy_radical_gallbladder_only"              
+[105] "prior_surgery_performed_choice_enucleation"                                           
+[106] "prior_surgery_performed_choice_hepaticojejunostomy"                                   
+[107] "prior_surgery_performed_choice_hepatoduodenal_lymphadenectomy"                        
+[108] "prior_surgery_performed_choice_fenestration_marsupialization"                         
+[109] "prior_surgery_performed_choice_unknown"                                               
+[110] "prior_surgery_performed_choice_other"                                                 
+[111] "prior_surgery_performed_other"                                                        
+[112] "staged"                                                                               
+[113] "previous_chemo_treatment"                                                             
+[114] "chemo_treatment_date"                                                                 
+[115] "chemo_treatment_details"                                                              
+[116] "liver_directed_treatment"                                                             
+[117] "liver_treatment_choice_portal_vein_embolization"                                      
+[118] "liver_treatment_choice_arterial_embolization_bland"                                   
+[119] "liver_treatment_choice_arterial_embolization_chemo"                                   
+[120] "liver_treatment_choice_arterial_embolization_yttrium"                                 
+[121] "liver_treatment_choice_unknown"                                                       
+[122] "liver_directed_treatment_details"                                                     
+[123] "complete_123"                                                                         
+[124] "date_of_surgery"                                                                      
+[125] "surgeon"                                                                              
+[126] "surgeon_other"                                                                        
+[127] "asa"                                                                                  
+[128] "estimated_blood_loss"                                                                 
+[129] "start_time"                                                                           
+[130] "stop_time"                                                                            
+[131] "calculated_op_time"                                                                   
+[132] "operative_time"                                                                       
+[133] "laparoscopic"                                                                         
+[134] "conversion"                                                                           
+[135] "reason_for_conversion"                                                                
+[136] "conversion_reason_other"                                                              
+[137] "intra_op_ablation"                                                                    
+[138] "intra_op_ablation_type_choice_rf"                                                     
+[139] "intra_op_ablation_type_choice_microwave"                                              
+[140] "intra_op_ablation_type_choice_other"                                                  
+[141] "intra_op_ablation_type_other"                                                         
+[142] "type_of_resection_choice_bisegmentectomy"                                             
+[143] "type_of_resection_choice_left_hepatectomy"                                            
+[144] "type_of_resection_choice_left_hepatectomy_extended"                                   
+[145] "type_of_resection_choice_left_trisectorectomy"                                        
+[146] "type_of_resection_choice_left_medial_sectorectomy"                                    
+[147] "type_of_resection_choice_left_lateral_sectorectomy"                                   
+[148] "type_of_resection_choice_nonanatomic_wedge_rxn"                                       
+[149] "type_of_resection_choice_right_anterior_sectorectomy"                                 
+[150] "type_of_resection_choice_right_posterior_sectorectomy"                                
+[151] "type_of_resection_choice_right_hepatectomy"                                           
+[152] "type_of_resection_choice_right_hepatectomy_extended"                                  
+[153] "type_of_resection_choice_right_trisectorectomy"                                       
+[154] "type_of_resection_choice_segmentectomy"                                               
+[155] "type_of_resection_choice_central_hepatectomy"                                         
+[156] "type_of_resection_choice_enucleation"                                                 
+[157] "type_of_resection_choice_hepaticojejunostomy"                                         
+[158] "type_of_resection_choice_hepatoduodenal_lymphadenectomy"                              
+[159] "type_of_resection_choice_extrahepatic_bile_duct_rxn"                                  
+[160] "type_of_resection_choice_caudate_resection"                                           
+[161] "type_of_resection_choice_fenestration_marsupialization"                               
+[162] "type_of_resection_choice_other_procedure"                                             
+[163] "type_of_resection_other"                                                              
+[164] "non_anatomic_wedge_resections_number"                                                 
+[165] "segmentectomy_total_number"                                                           
+[166] "intra_op_ultrasound"                                                                  
+[167] "transection_tools_choice_cautery"                                                     
+[168] "transection_tools_choice_cusa"                                                        
+[169] "transection_tools_choice_habib"                                                       
+[170] "transection_tools_choice_clamp_crush"                                                 
+[171] "transection_tools_choice_harmonic"                                                    
+[172] "transection_tools_choice_argon"                                                       
+[173] "transection_tools_choice_staplers"                                                    
+[174] "transection_tools_choice_other"                                                       
+[175] "transection_tools_other"                                                              
+[176] "drain_s"                                                                              
+[177] "comcomitant_resxn_procedure_excluding_cholecystectomy"                                
+[178] "type_of_comcomitant_resxn_procedure_choice_diaphragm"                                 
+[179] "type_of_comcomitant_resxn_procedure_choice_gastric"                                   
+[180] "type_of_comcomitant_resxn_procedure_choice_small_bowel"                               
+[181] "type_of_comcomitant_resxn_procedure_choice_colon"                                     
+[182] "type_of_comcomitant_resxn_procedure_choice_rectum"                                    
+[183] "type_of_comcomitant_resxn_procedure_choice_adrenal"                                   
+[184] "type_of_comcomitant_resxn_procedure_choice_pancreas"                                  
+[185] "type_of_comcomitant_resxn_procedure_choice_other"                                     
+[186] "type_of_comcomitant_resxn_procedure_other"                                            
+[187] "complete_187"                                                                         
+[188] "primary_diagnosis_choice_focal_nodular_hyperplasia_fnh"                               
+[189] "primary_diagnosis_choice_hepatic_adenoma"                                             
+[190] "primary_diagnosis_choice_polycystic_liver_disease"                                    
+[191] "primary_diagnosis_choice_hemangioma"                                                  
+[192] "primary_diagnosis_choice_hepatic_cystadenoma"                                         
+[193] "primary_diagnosis_choice_simple_cyst"                                                 
+[194] "primary_diagnosis_choice_hepatic_adenomatosis"                                        
+[195] "primary_diagnosis_choice_other_benign"                                                
+[196] "primary_diagnosis_choice_colorectal_metastases_to_the_liver"                          
+[197] "primary_diagnosis_choice_hepatocellular_carcinoma"                                    
+[198] "primary_diagnosis_choice_hilar_or_perihilar_cholangiocarcinoma"                       
+[199] "primary_diagnosis_choice_intrahepatic_cholangiocarcinoma"                             
+[200] "primary_diagnosis_choice_gallbladder_cancer"                                          
+[201] "primary_diagnosis_choice_neuroendocrine_metastases_to_the_liver"                      
+[202] "primary_diagnosis_choice_adrenocortical_cancer"                                       
+[203] "primary_diagnosis_choice_appendiceal_cancer"                                          
+[204] "primary_diagnosis_choice_breast_cancer"                                               
+[205] "primary_diagnosis_choice_esophageal_gastroesophageal_junction_cancer"                 
+[206] "primary_diagnosis_choice_gastric_cancer"                                              
+[207] "primary_diagnosis_choice_gynecological_cancer"                                        
+[208] "primary_diagnosis_choice_hemangioendothelioma"                                        
+[209] "primary_diagnosis_choice_periampullary_adenocarcinoma"                                
+[210] "primary_diagnosis_choice_pheochromocytoma"                                            
+[211] "primary_diagnosis_choice_sarcoma"                                                     
+[212] "primary_diagnosis_choice_small_bowel_cancer"                                          
+[213] "primary_diagnosis_choice_urologic_cancer"                                             
+[214] "primary_diagnosis_choice_cystadenocarcinoma"                                          
+[215] "primary_diagnosis_choice_other_malignant"                                             
+[216] "primary_diagnosis_other_benign"                                                       
+[217] "primary_diagnosis_other_malignant"                                                    
+[218] "secondary_diagnosis_choice_focal_nodular_hyperplasia_fnh"                             
+[219] "secondary_diagnosis_choice_hepatic_adenoma"                                           
+[220] "secondary_diagnosis_choice_polycystic_liver_disease"                                  
+[221] "secondary_diagnosis_choice_hemangioma"                                                
+[222] "secondary_diagnosis_choice_hepatic_cystadenoma"                                       
+[223] "secondary_diagnosis_choice_simple_cyst"                                               
+[224] "secondary_diagnosis_choice_hepatic_adenomatosis"                                      
+[225] "secondary_diagnosis_choice_other_benign"                                              
+[226] "secondary_diagnosis_choice_colorectal_metastases_to_the_liver"                        
+[227] "secondary_diagnosis_choice_hepatocellular_carcinoma"                                  
+[228] "secondary_diagnosis_choice_hilar_or_perihilar_cholangiocarcinoma"                     
+[229] "secondary_diagnosis_choice_intrahepatic_cholangiocarcinoma"                           
+[230] "secondary_diagnosis_choice_gallbladder_cancer"                                        
+[231] "secondary_diagnosis_choice_neuroendocrine_metastases_to_the_liver"                    
+[232] "secondary_diagnosis_choice_adrenocortical_cancer"                                     
+[233] "secondary_diagnosis_choice_appendiceal_cancer"                                        
+[234] "secondary_diagnosis_choice_breast_cancer"                                             
+[235] "secondary_diagnosis_choice_esophageal_gastroesophageal_junction_cancer"               
+[236] "secondary_diagnosis_choice_gastric_cancer"                                            
+[237] "secondary_diagnosis_choice_gynecological_cancer"                                      
+[238] "secondary_diagnosis_choice_hemangioendothelioma"                                      
+[239] "secondary_diagnosis_choice_periampullary_adenocarcinoma"                              
+[240] "secondary_diagnosis_choice_pheochromocytoma"                                          
+[241] "secondary_diagnosis_choice_sarcoma"                                                   
+[242] "secondary_diagnosis_choice_small_bowel_cancer"                                        
+[243] "secondary_diagnosis_choice_urologic_cancer"                                           
+[244] "secondary_diagnosis_choice_cystadenocarcinoma"                                        
+[245] "secondary_diagnosis_choice_other_malignant"                                           
+[246] "secondary_diagnosis_other_benign"                                                     
+[247] "secondary_diagnosis_other_malignant"                                                  
+[248] "pathology_comments"                                                                   
+[249] "number_of_tumors"                                                                     
+[250] "size_of_largest_tumor"                                                                
+[251] "tumor_grade"                                                                          
+[252] "p_t_stage"                                                                            
+[253] "p_n_stage"                                                                            
+[254] "p_m_stage"                                                                            
+[255] "stage"                                                                                
+[256] "positive_lymph_nodes"                                                                 
+[257] "total_lymph_nodes"                                                                    
+[258] "margins"                                                                              
+[259] "closest_margin"                                                                       
+[260] "nontumoral_liver_pathology_choice_normal"                                             
+[261] "nontumoral_liver_pathology_choice_steatosis"                                          
+[262] "nontumoral_liver_pathology_choice_fibrosis"                                           
+[263] "nontumoral_liver_pathology_choice_cirrhosis"                                          
+[264] "nontumoral_liver_pathology_choice_cholestasis"                                        
+[265] "nontumoral_liver_pathology_choice_unknown"                                            
+[266] "nontumoral_liver_pathology_choice_other"                                              
+[267] "nontumoral_liver_pathology_other"                                                     
+[268] "complete_268"                                                                         
+[269] "icu_days"                                                                             
+[270] "p_rbc_surgery_day"                                                                    
+[271] "p_rbc_post_op"                                                                        
+[272] "post_operative_complications_medical_choice_none"                                     
+[273] "post_operative_complications_medical_choice_cardiac"                                  
+[274] "post_operative_complications_medical_choice_pulmonary"                                
+[275] "post_operative_complications_medical_choice_renal"                                    
+[276] "post_operative_complications_medical_choice_cerebral"                                 
+[277] "post_operative_complications_medical_choice_thrombosis"                               
+[278] "post_operative_complications_medical_choice_urinary_tract_infection"                  
+[279] "post_operative_complications_medical_choice_vascular_catheter_infection"              
+[280] "post_operative_complications_medical_choice_bacteremia"                               
+[281] "post_operative_complications_medical_choice_sepsis"                                   
+[282] "post_operative_complications_medical_choice_mulit_organ_system_failure"               
+[283] "post_operative_complications_medical_choice_malnutrition_dehydration"                 
+[284] "post_operative_complications_medical_choice_deconditioning"                           
+[285] "post_operative_complications_medical_choice_readmission"                              
+[286] "post_operative_complications_medical_choice_details"                                  
+[287] "medical_complications_details"                                                        
+[288] "re_operation"                                                                         
+[289] "re_operation_date"                                                                    
+[290] "re_op_reason_findings"                                                                
+[291] "post_operative_complications_surgical_choice_none"                                    
+[292] "post_operative_complications_surgical_choice_bile_leak"                               
+[293] "post_operative_complications_surgical_choice_ph_hemmorrhage"                          
+[294] "post_operative_complications_surgical_choice_ph_liver_failure"                        
+[295] "post_operative_complications_surgical_choice_wound_infection"                         
+[296] "post_operative_complications_surgical_choice_ischemic_event"                          
+[297] "post_operative_complications_surgical_choice_ileus"                                   
+[298] "post_operative_complications_surgical_choice_intra_abdominal_abscess"                 
+[299] "post_operative_complications_surgical_choice_ascites_fluid_collection_requiring_drain"
+[300] "post_operative_complications_surgical_choice_details"                                 
+[301] "bile_leak_grade"                                                                      
+[302] "ph_hemmorhage_grade"                                                                  
+[303] "ph_liver_failure_grade"                                                               
+[304] "surgical_complications_details"                                                       
+[305] "clavien_grade_of_complications"                                                       
+[306] "date_of_discharge"                                                                    
+[307] "los"                                                                                  
+[308] "place_of_discharge"                                                                   
+[309] "date_of_re_admission"                                                                 
+[310] "reason_treatment_outcome"                                                             
+[311] "date_of_admission_2"                                                                  
+[312] "reason_treatment_outcome_2"                                                           
+[313] "date_of_admission_3"                                                                  
+[314] "reason_treatment_outcome_3"                                                           
+[315] "disease_recurrence"                                                                   
+[316] "date_of_recurrence"                                                                   
+[317] "details_of_recurrence"                                                                
+[318] "disease_recurrence_unknown"                                                           
+[319] "vital_status_date"                                                                    
+[320] "status_of_follow_up"                                                                  
+[321] "cause_of_death"                                                                       
+[322] "method_of_contact"                                                                    
+[323] "complete_323"                                                                         
+> 
+> # 5) Make sure treatment variable is coded right (0/1 or factor)
+> # After clean_names, your columns should look like:
+> # y90, age_at_surgery, major_resection, multilobar, size_of_largest, neoadj_chemo
+> df$y90 <- as.integer(df$y90)   # keep as 0/1
+Error in `$<-`:
+! Assigned data `as.integer(df$y90)` must be compatible with existing
+  data.
+✖ Existing data has 53 rows.
+✖ Assigned data has 0 rows.
+ℹ Only vectors of size 1 are recycled.
+Caused by error in `vectbl_recycle_rhs_rows()`:
+! Can't recycle input of size 0 to size 53.
+Run `rlang::last_trace()` to see where the error occurred.
+Warning message:
+Unknown or uninitialised column: `y90`. 
+> 
+> # 6) Propensity score matching (2:1 nearest, caliper 0.2)
+> m <- matchit(
++   y90 ~ age_at_surgery + major_resection + multilobar + size_of_largest + neoadj_chemo,
++   data = df,
++   method = "nearest",
++   ratio = 2,
++   caliper = 0.2
++ )
+Error in eval(predvars, data, env) : object 'y90' not found
+> 
+> matched <- match.data(m)
+Error: object 'm' not found
+> 
+> # 7) Outputs
+> summary(m)
+Error: object 'm' not found
+> table(matched$y90)
+Error: object 'matched' not found
+> nrow(matched)
+Error: object 'matched' not found
+> 
+> # 8) Save matched dataset to Documents
+> out_path <- "C:/Users/M350682.MFAD/Documents/matched_y90_2to1.csv"
+> write.csv(matched, out_path, row.names = FALSE)
+Error in eval(expr, p) : object 'matched' not found
+> 
+> out_path
+[1] "C:/Users/M350682.MFAD/Documents/matched_y90_2to1.csv"
+> file.choose()
+[1] "C:\\Users\\M350682.MFAD\\OneDrive - Mayo Clinic\\CLEAN PROPENSITY SCORE MATCH Y 90.xlsx"
+> ############################################
+> # PROPENSITY SCORE MATCHING (MatchIt)
+> # For: CLEAN PROPENSITY SCORE MATCH Y 90.xlsx
+> ############################################
+> 
+> # 1) Install/load packages (run once)
+> pkgs <- c("readxl", "dplyr", "janitor", "MatchIt", "openxlsx")
+> to_install <- pkgs[!pkgs %in% installed.packages()[, "Package"]]
+> if (length(to_install) > 0) install.packages(to_install)
+also installing the dependency ‘zip’
+
+trying URL 'https://mirror.las.iastate.edu/CRAN/bin/windows/contrib/4.5/zip_2.3.3.zip'
+trying URL 'https://mirror.las.iastate.edu/CRAN/bin/windows/contrib/4.5/openxlsx_4.2.8.1.zip'
+package ‘zip’ successfully unpacked and MD5 sums checked
+package ‘openxlsx’ successfully unpacked and MD5 sums checked
+
+The downloaded binary packages are in
+        C:\Users\M350682.MFAD\AppData\Local\Temp\Rtmp0yiPUt\downloaded_packages
+> lapply(pkgs, library, character.only = TRUE)
+
+Attaching package: ‘dplyr’
+
+The following objects are masked from ‘package:stats’:
+
+    filter, lag
+
+The following objects are masked from ‘package:base’:
+
+    intersect, setdiff, setequal, union
+
+[[1]]
+ [1] "janitor"   "MatchIt"   "readxl"    "stats"     "graphics"  "grDevices"
+ [7] "utils"     "datasets"  "methods"   "base"     
+
+[[2]]
+ [1] "dplyr"     "janitor"   "MatchIt"   "readxl"    "stats"     "graphics" 
+ [7] "grDevices" "utils"     "datasets"  "methods"   "base"     
+
+[[3]]
+ [1] "dplyr"     "janitor"   "MatchIt"   "readxl"    "stats"     "graphics" 
+ [7] "grDevices" "utils"     "datasets"  "methods"   "base"     
+
+[[4]]
+ [1] "dplyr"     "janitor"   "MatchIt"   "readxl"    "stats"     "graphics" 
+ [7] "grDevices" "utils"     "datasets"  "methods"   "base"     
+
+[[5]]
+ [1] "openxlsx"  "dplyr"     "janitor"   "MatchIt"   "readxl"    "stats"    
+ [7] "graphics"  "grDevices" "utils"     "datasets"  "methods"   "base"     
+
+> 
+> # 2) Pick the Excel file (this opens File Explorer)
+> file_path <- file.choose()
+> file_path
+[1] "C:\\Users\\M350682.MFAD\\OneDrive - Mayo Clinic\\CLEAN PROPENSITY SCORE MATCH Y 90.xlsx"
+> 
+> # 3) Read Excel (Sheet1) + clean column names
+> df <- readxl::read_excel(file_path, sheet = "Sheet1") %>%
++   janitor::clean_names()  # converts to: age_at_surgery, major_resection, size_of_largest_tumor, neoadj_chemo, etc.
+
+-
+/
+                                                                              
+
+/
+                                                                              
+
+-
+                                                                              
+> 
+> # Quick check: see cleaned column names
+> names(df)
+[1] "age_at_surgery"        "y90"                   "major_resection"      
+[4] "multilobar"            "size_of_largest_tumor" "neoadj_chemo"         
+> 
+> # 4) Make sure variables are in the right format
+> #    - treatment: y90 should be 0/1
+> #    - binary covariates as factors (optional but recommended)
+> df <- df %>%
++   mutate(
++     y90 = as.integer(y90),  # ensure 0/1 integer
++     major_resection = factor(major_resection),
++     multilobar = factor(multilobar),
++     neoadj_chemo = factor(neoadj_chemo)
++   )
+> 
+> # Sanity checks
+> table(df$y90, useNA = "ifany")
+
+ 0  1 
+89 14 
+> summary(df)
+ age_at_surgery       y90         major_resection multilobar
+ Min.   :29.00   Min.   :0.0000   0:47            0:90      
+ 1st Qu.:59.50   1st Qu.:0.0000   1:56            1:13      
+ Median :66.00   Median :0.0000                             
+ Mean   :64.13   Mean   :0.1359                             
+ 3rd Qu.:73.00   3rd Qu.:0.0000                             
+ Max.   :82.00   Max.   :1.0000                             
+ size_of_largest_tumor neoadj_chemo
+ Min.   : 0.400        0:73        
+ 1st Qu.: 3.200        1:30        
+ Median : 5.500                    
+ Mean   : 6.192                    
+ 3rd Qu.: 8.050                    
+ Max.   :17.000                    
+> 
+> # 5) Propensity score matching (2:1 nearest neighbor, caliper 0.2)
+> m <- MatchIt::matchit(
++   y90 ~ age_at_surgery + major_resection + multilobar + size_of_largest_tumor + neoadj_chemo,
++   data    = df,
++   method  = "nearest",
++   ratio   = 2,
++   caliper = 0.2
++ )
+> 
+> # 6) Results / balance
+> summary(m)
+
+Call:
+MatchIt::matchit(formula = y90 ~ age_at_surgery + major_resection + 
+    multilobar + size_of_largest_tumor + neoadj_chemo, data = df, 
+    method = "nearest", caliper = 0.2, ratio = 2)
+
+Summary of Balance for All Data:
+                      Means Treated Means Control Std. Mean Diff. Var. Ratio
+distance                     0.3122        0.1082          0.9811     3.1341
+age_at_surgery              58.6429       64.9888         -0.5278     1.1371
+major_resection0             0.4286        0.4607         -0.0649          .
+major_resection1             0.5714        0.5393          0.0649          .
+multilobar0                  0.8571        0.8764         -0.0550          .
+multilobar1                  0.1429        0.1236          0.0550          .
+size_of_largest_tumor        7.2429        6.0270          0.3022     1.2481
+neoadj_chemo0                0.2857        0.7753         -1.0837          .
+neoadj_chemo1                0.7143        0.2247          1.0837          .
+                      eCDF Mean eCDF Max
+distance                 0.3059   0.5377
+age_at_surgery           0.1401   0.3780
+major_resection0         0.0321   0.0321
+major_resection1         0.0321   0.0321
+multilobar0              0.0193   0.0193
+multilobar1              0.0193   0.0193
+size_of_largest_tumor    0.0900   0.2464
+neoadj_chemo0            0.4896   0.4896
+neoadj_chemo1            0.4896   0.4896
+
+Summary of Balance for Matched Data:
+                      Means Treated Means Control Std. Mean Diff. Var. Ratio
+distance                     0.2553        0.2522          0.0147     1.0809
+age_at_surgery              59.1000       57.8500          0.1040     0.6004
+major_resection0             0.5000        0.5000          0.0000          .
+major_resection1             0.5000        0.5000          0.0000          .
+multilobar0                  1.0000        0.9000          0.2858          .
+multilobar1                  0.0000        0.1000         -0.2858          .
+size_of_largest_tumor        6.9100        6.2150          0.1727     0.9745
+neoadj_chemo0                0.4000        0.4000          0.0000          .
+neoadj_chemo1                0.6000        0.6000          0.0000          .
+                      eCDF Mean eCDF Max Std. Pair Dist.
+distance                 0.0126     0.10          0.0335
+age_at_surgery           0.1064     0.30          0.7143
+major_resection0         0.0000     0.00          0.4118
+major_resection1         0.0000     0.00          0.4118
+multilobar0              0.1000     0.10          0.3362
+multilobar1              0.1000     0.10          0.3362
+size_of_largest_tumor    0.0827     0.25          0.5058
+neoadj_chemo0            0.0000     0.00          0.0000
+neoadj_chemo1            0.0000     0.00          0.0000
+
+Sample Sizes:
+              Control Treated
+All             89.        14
+Matched (ESS)   15.38      10
+Matched         17.        10
+Unmatched       72.         4
+Discarded        0.         0
+
+> 
+> # 7) Extract matched dataset
+> matched <- MatchIt::match.data(m)
+> 
+> # How many matched in each group?
+> table(matched$y90)
+
+ 0  1 
+17 10 
+> nrow(matched)
+[1] 27
+> 
+> # 8) Save outputs next to your Excel file
+> out_dir <- dirname(file_path)
+> 
+> # CSV
+> write.csv(matched, file.path(out_dir, "matched_y90_2to1.csv"), row.names = FALSE)
+> 
+> # Excel
+> openxlsx::write.xlsx(matched, file.path(out_dir, "matched_y90_2to1.xlsx"), overwrite = TRUE)
+> 
+> # Optional: save the match object too
+> saveRDS(m, file.path(out_dir, "matchit_object.rds"))
+> 
+> save.image("C:\\Users\\M350682.MFAD\\Documents\\Control-Matched non-Y90")
+> cat("DONE. Files saved in:\n", out_dir, "\n")
+DONE. Files saved in:
+ C:/Users/M350682.MFAD/OneDrive - Mayo Clinic 
+> write.csv(...)
+Error: '...' used in an incorrect context
+> write.xlsx(...)
+Error: '...' used in an incorrect context
+> saveRDS(...)
+Error: '...' used in an incorrect context
+> write.csv(...)
+Error: '...' used in an incorrect context
+> write.xlsx(...)
+Error: '...' used in an incorrect context
+> out_dir <- "C:/Users/M350682.MFAD/Documents"
+> write.csv(matched, file.path(out_dir, "matched_y90_2to1.csv"), row.names = FALSE)
+> if (!requireNamespace("openxlsx", quietly = TRUE)) install.packages("openxlsx")
+> openxlsx::write.xlsx(matched, file.path(out_dir, "matched_y90_2to1.xlsx"), overwrite = TRUE)
+> list.files(out_dir)
+ [1] "Control-Matched non-Y90"               "Copy of y90 Database liver - ICC.xlsx" "Copy of y90 Database liver.xlsx"       "Custom Office Templates"              
+ [5] "default.rdp"                           "desktop.ini"                           "matched_y90_2to1.csv"                  "matched_y90_2to1.xlsx"                
+ [9] "My Music"                              "My Pictures"                           "My Videos"                             "R"                                    
+> save.image("C:\\Users\\M350682.MFAD\\Documents\\matched control y90 1")
+> save.image("C:\\Users\\M350682.MFAD\\Documents\\matched controls Y90 ++")
+> save.image("C:\\Users\\M350682.MFAD\\Documents\\y90 matched controlss")
+> 
